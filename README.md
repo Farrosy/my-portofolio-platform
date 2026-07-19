@@ -4,18 +4,22 @@ REST API backend untuk website portfolio pribadi — mendukung halaman publik (r
 
 ## Tech Stack
 
-`Go` · `Gin` · `GORM` · `MySQL` · `Redis` · `JWT` · `Swagger/OpenAPI` · `Docker`
+![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Gin](https://img.shields.io/badge/Gin-008ECF?style=for-the-badge&logo=gin&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
 
 ## What This Project Demonstrates
 
-- **Layered Architecture** — pemisahan Domain → Repository → Usecase → Delivery, sehingga business logic tidak bergantung langsung ke GORM (mudah di-unit-test dengan mock).
-- **Go Workspace (multi-module)** — dua service terpisah (`api` dan `notification-worker`) berbagi kontrak data lewat module `shared`.
-- **Async Processing dengan Redis** — contact form tidak diproses synchronous; `api` push pesan ke Redis queue, `notification-worker` konsumsi di background, sehingga response ke user tetap instan.
-- **JWT Authentication** — endpoint admin terproteksi middleware, dengan password ter-hash (bcrypt).
-- **Soft Delete & Relational Design** — GORM `DeletedAt` untuk data historis, relasi antar entity lewat foreign key yang tertata.
-- **API Documentation** — Swagger UI live, auto-generate dari anotasi kode.
-
-## Architecture
+- **Layered Architecture** (Domain → Repository → Usecase → Delivery), testable tanpa depend langsung ke GORM
+- **Go Workspace multi-module** — dua service (`api` & `notification-worker`) berbagi kontrak lewat `shared`
+- **Async processing** — contact form diproses lewat Redis queue, bukan blocking request
+- **JWT Auth** dengan password hashing (bcrypt)
+- **Soft delete** & desain relasi antar entity
+- **Auto-generated API docs** (Swagger)
 
 ## Quick Start
 
@@ -37,7 +41,10 @@ go run ./cmd/worker
 ```
 
 ## API Docs
+
+```
 http://localhost:8080/swagger/index.html
+```
 
 ## Key Endpoints
 
