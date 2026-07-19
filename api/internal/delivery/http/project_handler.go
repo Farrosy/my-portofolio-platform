@@ -21,6 +21,17 @@ func NewProjectHandler(usecase *usecase.ProjectUsecase) *ProjectHandler {
 	return &ProjectHandler{usecase: usecase}
 }
 
+// Create godoc
+// @Summary Create a new project
+// @Tags Projects
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param request body dto.CreateProjectRequest true "Project data"
+// @Success 201 {object} dto.SuccessResponseProject
+// @Failure 400 {object} dto.ErrorResponseValidation
+// @Failure 401 {object} dto.ErrorResponseUnauthorized
+// @Router /admin/projects [post]
 func (h *ProjectHandler) Create(c *gin.Context) {
 	var req dto.CreateProjectRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -37,6 +48,12 @@ func (h *ProjectHandler) Create(c *gin.Context) {
 	response.Success(c, http.StatusCreated, "project berhasil dibuat", result)
 }
 
+// GetAll godoc
+// @Summary Get all projects
+// @Tags Projects
+// @Produce json
+// @Success 200 {object} dto.SuccessResponseProjects
+// @Router /public/projects [get]
 func (h *ProjectHandler) GetAll(c *gin.Context) {
 	result, err := h.usecase.GetAll()
 	if err != nil {
@@ -47,6 +64,14 @@ func (h *ProjectHandler) GetAll(c *gin.Context) {
 	response.Success(c, http.StatusOK, "berhasil mengambil data project", result)
 }
 
+// GetByID godoc
+// @Summary Get project by ID
+// @Tags Projects
+// @Produce json
+// @Param id path int true "Project ID"
+// @Success 200 {object} dto.SuccessResponseProject
+// @Failure 404 {object} dto.ErrorResponseNotFound
+// @Router /public/projects/{id} [get]
 func (h *ProjectHandler) GetByID(c *gin.Context) {
 	id, err := parseIDParam(c)
 	if err != nil {
@@ -67,6 +92,19 @@ func (h *ProjectHandler) GetByID(c *gin.Context) {
 	response.Success(c, http.StatusOK, "berhasil mengambil data project", result)
 }
 
+// Update godoc
+// @Summary Update an existing project
+// @Tags Projects
+// @Security BearerAuth
+// @Accept json
+// @Produce json
+// @Param id path int true "Project ID"
+// @Param request body dto.UpdateProjectRequest true "Updated project data"
+// @Success 200 {object} dto.SuccessResponseProject
+// @Failure 400 {object} dto.ErrorResponseValidation
+// @Failure 401 {object} dto.ErrorResponseUnauthorized
+// @Failure 404 {object} dto.ErrorResponseNotFound
+// @Router /admin/projects/{id} [put]
 func (h *ProjectHandler) Update(c *gin.Context) {
 	id, err := parseIDParam(c)
 	if err != nil {
@@ -93,6 +131,16 @@ func (h *ProjectHandler) Update(c *gin.Context) {
 	response.Success(c, http.StatusOK, "project berhasil diupdate", result)
 }
 
+// Delete godoc
+// @Summary Delete a project
+// @Tags Projects
+// @Security BearerAuth
+// @Produce json
+// @Param id path int true "Project ID"
+// @Success 200 {object} dto.SuccessResponseProject
+// @Failure 401 {object} dto.ErrorResponseUnauthorized
+// @Failure 404 {object} dto.ErrorResponseNotFound
+// @Router /admin/projects/{id} [delete]
 func (h *ProjectHandler) Delete(c *gin.Context) {
 	id, err := parseIDParam(c)
 	if err != nil {

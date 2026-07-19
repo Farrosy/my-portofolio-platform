@@ -1,0 +1,367 @@
+basePath: /api/v1
+definitions:
+  dto.ContactRequest:
+    properties:
+      email:
+        type: string
+      message:
+        maxLength: 1000
+        minLength: 5
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - email
+    - message
+    - name
+    type: object
+  dto.CreateProjectRequest:
+    properties:
+      demo_url:
+        example: https://myportfolio.com
+        type: string
+      description:
+        example: Website portfolio pribadi dibangun dengan Go, Gin, dan GORM
+        maxLength: 2000
+        type: string
+      display_order:
+        example: 1
+        type: integer
+      is_featured:
+        example: true
+        type: boolean
+      repo_url:
+        example: https://github.com/USERNAME/portfolio-platform
+        type: string
+      tech_stack:
+        example: Go, Gin, GORM, MySQL, Redis
+        maxLength: 255
+        type: string
+      thumbnail_url:
+        example: https://example.com/thumbnail.jpg
+        type: string
+      title:
+        example: Portfolio Website
+        maxLength: 150
+        minLength: 3
+        type: string
+    required:
+    - title
+    type: object
+  dto.ErrorResponseNotFound:
+    properties:
+      message:
+        example: project tidak ditemukan
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.ErrorResponseUnauthorized:
+    properties:
+      message:
+        example: token tidak ditemukan
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.ErrorResponseValidation:
+    properties:
+      message:
+        example: title wajib diisi
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.ProjectResponse:
+    properties:
+      demo_url:
+        example: https://myportfolio.com
+        type: string
+      description:
+        example: Website portfolio pribadi dibangun dengan Go, Gin, dan GORM
+        type: string
+      display_order:
+        example: 1
+        type: integer
+      id:
+        example: 1
+        type: integer
+      is_featured:
+        example: true
+        type: boolean
+      repo_url:
+        example: https://github.com/USERNAME/portfolio-platform
+        type: string
+      tech_stack:
+        example: Go, Gin, GORM, MySQL, Redis
+        type: string
+      thumbnail_url:
+        example: https://example.com/thumbnail.jpg
+        type: string
+      title:
+        example: Portfolio Website
+        type: string
+    type: object
+  dto.SuccessResponseProject:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ProjectResponse'
+      message:
+        example: project berhasil dibuat
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.SuccessResponseProjects:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ProjectResponse'
+        type: array
+      message:
+        example: berhasil mengambil data project
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.UpdateProjectRequest:
+    properties:
+      demo_url:
+        type: string
+      description:
+        maxLength: 2000
+        type: string
+      display_order:
+        type: integer
+      is_featured:
+        type: boolean
+      repo_url:
+        type: string
+      tech_stack:
+        maxLength: 255
+        type: string
+      thumbnail_url:
+        type: string
+      title:
+        maxLength: 150
+        minLength: 3
+        type: string
+    required:
+    - title
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API for managing personal portfolio content (profile, CV, certificates,
+    projects)
+  title: Portfolio API
+  version: "1.0"
+paths:
+  /admin/projects:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.SuccessResponseProject'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseValidation'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseUnauthorized'
+      security:
+      - BearerAuth: []
+      summary: Create a new project
+      tags:
+      - Projects
+  /admin/projects/{id}:
+    delete:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SuccessResponseProject'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseUnauthorized'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseNotFound'
+      security:
+      - BearerAuth: []
+      summary: Delete a project
+      tags:
+      - Projects
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated project data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateProjectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SuccessResponseProject'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseValidation'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseUnauthorized'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseNotFound'
+      security:
+      - BearerAuth: []
+      summary: Update an existing project
+      tags:
+      - Projects
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseUnauthorized'
+      summary: Admin login
+      tags:
+      - Auth
+  /public/contact:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Contact message
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ContactRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseValidation'
+      summary: Submit a contact form message
+      tags:
+      - Contact
+  /public/projects:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SuccessResponseProjects'
+      summary: Get all projects
+      tags:
+      - Projects
+  /public/projects/{id}:
+    get:
+      parameters:
+      - description: Project ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SuccessResponseProject'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponseNotFound'
+      summary: Get project by ID
+      tags:
+      - Projects
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

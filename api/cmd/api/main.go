@@ -10,11 +10,24 @@ import (
 	"github.com/Farrosy/portfolio-platform/api/internal/config"
 	apihttp "github.com/Farrosy/portfolio-platform/api/internal/delivery/http"
 	"github.com/Farrosy/portfolio-platform/api/internal/domain"
+	"github.com/Farrosy/portfolio-platform/api/internal/middleware"
 	apiqueue "github.com/Farrosy/portfolio-platform/api/internal/queue"
 	repomysql "github.com/Farrosy/portfolio-platform/api/internal/repository/mysql"
 	"github.com/Farrosy/portfolio-platform/api/internal/usecase"
+
+	_ "github.com/Farrosy/portfolio-platform/api/docs"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
+// @title Portfolio API
+// @version 1.0
+// @description REST API for managing personal portfolio content (profile, CV, certificates, projects)
+// @host localhost:8080
+// @BasePath /api/v1
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 func main() {
 	cfg := config.Load()
 
@@ -40,13 +53,21 @@ func main() {
 	projectUsecase := usecase.NewProjectUsecase(projectRepo)
 	projectHandler := apihttp.NewProjectHandler(projectUsecase)
 
-	// Wiring Contact module (sudah ada sebelumnya)
+	// Wiring Auth module
+	userRepo := repomysql.NewUserRepositoryMySQL(db)
+	authUsecase := usecase.NewAuthUsecase(userRepo, cfg.JWTSecret)
+	authHandler := apihttp.NewAuthHandler(authUsecase)
+
+	// Wiring Contact module
 	publisher := apiqueue.NewRedisPublisher("localhost:6379")
 	contactHandler := apihttp.NewContactHandler(publisher)
 
 	router := gin.Default()
+	router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	v1 := router.Group("/api/v1")
 	{
+		v1.POST("/auth/login", authHandler.Login)
+
 		public := v1.Group("/public")
 		{
 			public.POST("/contact", contactHandler.SubmitContact)
@@ -55,6 +76,7 @@ func main() {
 		}
 
 		admin := v1.Group("/admin")
+		admin.Use(middleware.AuthMiddleware(cfg.JWTSecret))
 		{
 			admin.POST("/projects", projectHandler.Create)
 			admin.PUT("/projects/:id", projectHandler.Update)

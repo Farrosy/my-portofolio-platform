@@ -20,6 +20,15 @@ func NewContactHandler(publisher *apiqueue.RedisPublisher) *ContactHandler {
 	return &ContactHandler{publisher: publisher}
 }
 
+// SubmitContact godoc
+// @Summary Submit a contact form message
+// @Tags Contact
+// @Accept json
+// @Produce json
+// @Param request body dto.ContactRequest true "Contact message"
+// @Success 200 {object} map[string]interface{}
+// @Failure 400 {object} dto.ErrorResponseValidation
+// @Router /public/contact [post]
 func (h *ContactHandler) SubmitContact(c *gin.Context) {
 	var req dto.ContactRequest
 
