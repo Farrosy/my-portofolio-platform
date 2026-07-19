@@ -1,0 +1,23 @@
+# Environment files
+.env
+*/.env
+
+# Binary/build output
+/api/api
+/notification-worker/worker
+*.exe
+*.out
+
+# Uploads (file fisik hasil upload user)
+uploads/
+*/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Go
+vendor/
