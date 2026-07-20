@@ -330,40 +330,32 @@
             ],
             "properties": {
                 "demo_url": {
-                    "type": "string",
-                    "example": "https://myportfolio.com"
+                    "type": "string"
                 },
                 "description": {
                     "type": "string",
-                    "maxLength": 2000,
-                    "example": "Website portfolio pribadi dibangun dengan Go, Gin, dan GORM"
+                    "maxLength": 2000
                 },
                 "display_order": {
-                    "type": "integer",
-                    "example": 1
+                    "type": "integer"
                 },
                 "is_featured": {
-                    "type": "boolean",
-                    "example": true
+                    "type": "boolean"
                 },
                 "repo_url": {
-                    "type": "string",
-                    "example": "https://github.com/USERNAME/portfolio-platform"
+                    "type": "string"
                 },
                 "tech_stack": {
                     "type": "string",
-                    "maxLength": 255,
-                    "example": "Go, Gin, GORM, MySQL, Redis"
+                    "maxLength": 255
                 },
                 "thumbnail_url": {
-                    "type": "string",
-                    "example": "https://example.com/thumbnail.jpg"
+                    "type": "string"
                 },
                 "title": {
                     "type": "string",
                     "maxLength": 150,
-                    "minLength": 3,
-                    "example": "Portfolio Website"
+                    "minLength": 3
                 }
             }
         },
@@ -426,40 +418,31 @@
             "type": "object",
             "properties": {
                 "demo_url": {
-                    "type": "string",
-                    "example": "https://myportfolio.com"
+                    "type": "string"
                 },
                 "description": {
-                    "type": "string",
-                    "example": "Website portfolio pribadi dibangun dengan Go, Gin, dan GORM"
+                    "type": "string"
                 },
                 "display_order": {
-                    "type": "integer",
-                    "example": 1
+                    "type": "integer"
                 },
                 "id": {
-                    "type": "integer",
-                    "example": 1
+                    "type": "integer"
                 },
                 "is_featured": {
-                    "type": "boolean",
-                    "example": true
+                    "type": "boolean"
                 },
                 "repo_url": {
-                    "type": "string",
-                    "example": "https://github.com/USERNAME/portfolio-platform"
+                    "type": "string"
                 },
                 "tech_stack": {
-                    "type": "string",
-                    "example": "Go, Gin, GORM, MySQL, Redis"
+                    "type": "string"
                 },
                 "thumbnail_url": {
-                    "type": "string",
-                    "example": "https://example.com/thumbnail.jpg"
+                    "type": "string"
                 },
                 "title": {
-                    "type": "string",
-                    "example": "Portfolio Website"
+                    "type": "string"
                 }
             }
         },

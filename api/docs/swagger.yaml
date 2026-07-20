@@ -20,30 +20,22 @@ definitions:
   dto.CreateProjectRequest:
     properties:
       demo_url:
-        example: https://myportfolio.com
         type: string
       description:
-        example: Website portfolio pribadi dibangun dengan Go, Gin, dan GORM
         maxLength: 2000
         type: string
       display_order:
-        example: 1
         type: integer
       is_featured:
-        example: true
         type: boolean
       repo_url:
-        example: https://github.com/USERNAME/portfolio-platform
         type: string
       tech_stack:
-        example: Go, Gin, GORM, MySQL, Redis
         maxLength: 255
         type: string
       thumbnail_url:
-        example: https://example.com/thumbnail.jpg
         type: string
       title:
-        example: Portfolio Website
         maxLength: 150
         minLength: 3
         type: string
@@ -91,31 +83,22 @@ definitions:
   dto.ProjectResponse:
     properties:
       demo_url:
-        example: https://myportfolio.com
         type: string
       description:
-        example: Website portfolio pribadi dibangun dengan Go, Gin, dan GORM
         type: string
       display_order:
-        example: 1
         type: integer
       id:
-        example: 1
         type: integer
       is_featured:
-        example: true
         type: boolean
       repo_url:
-        example: https://github.com/USERNAME/portfolio-platform
         type: string
       tech_stack:
-        example: Go, Gin, GORM, MySQL, Redis
         type: string
       thumbnail_url:
-        example: https://example.com/thumbnail.jpg
         type: string
       title:
-        example: Portfolio Website
         type: string
     type: object
   dto.SuccessResponseProject:

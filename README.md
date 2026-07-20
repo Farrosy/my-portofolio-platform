@@ -24,18 +24,18 @@ REST API backend untuk website portfolio pribadi — mendukung halaman publik (r
 ## Quick Start
 
 ```bash
-# 1. Jalankan MySQL + Redis
+# 1. Start MySQL + Redis
 docker compose up -d
 
-# 2. Setup & jalankan API
+# 2. Setup & run the API
 cd api
-cp .env.example .env   # isi JWT_SECRET & kredensial DB
+cp .env.example .env   # fill in JWT_SECRET & DB credentials
 go run ./cmd/api
 
-# 3. Buat admin pertama
+# 3. Seed the first admin user
 go run ./cmd/seed
 
-# 4. Jalankan worker (terminal terpisah)
+# 4. Run the worker (in a separate terminal)
 cd ../notification-worker
 go run ./cmd/worker
 ```
