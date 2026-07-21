@@ -80,6 +80,13 @@ definitions:
     - email
     - password
     type: object
+  dto.LoginResponse:
+    properties:
+      token:
+        type: string
+      user:
+        $ref: '#/definitions/dto.UserResponse'
+    type: object
   dto.ProjectResponse:
     properties:
       demo_url:
@@ -100,6 +107,27 @@ definitions:
         type: string
       title:
         type: string
+    type: object
+  dto.SuccessResponseContact:
+    properties:
+      data: {}
+      message:
+        example: pesan berhasil dikirim
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  dto.SuccessResponseLogin:
+    properties:
+      data:
+        $ref: '#/definitions/dto.LoginResponse'
+      message:
+        example: login berhasil
+        type: string
+      success:
+        example: true
+        type: boolean
     type: object
   dto.SuccessResponseProject:
     properties:
@@ -149,6 +177,15 @@ definitions:
         type: string
     required:
     - title
+    type: object
+  dto.UserResponse:
+    properties:
+      email:
+        type: string
+      id:
+        type: integer
+      username:
+        type: string
     type: object
 host: localhost:8080
 info:
@@ -273,8 +310,7 @@ paths:
         "200":
           description: OK
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/dto.SuccessResponseLogin'
         "401":
           description: Unauthorized
           schema:
@@ -299,8 +335,7 @@ paths:
         "200":
           description: OK
           schema:
-            additionalProperties: true
-            type: object
+            $ref: '#/definitions/dto.SuccessResponseContact'
         "400":
           description: Bad Request
           schema:

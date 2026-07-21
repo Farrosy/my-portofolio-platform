@@ -59,7 +59,7 @@ func main() {
 	authHandler := apihttp.NewAuthHandler(authUsecase)
 
 	// Wiring Contact module
-	publisher := apiqueue.NewRedisPublisher("localhost:6379")
+	publisher := apiqueue.NewRedisPublisher(cfg.RedisHost)
 	contactHandler := apihttp.NewContactHandler(publisher)
 
 	router := gin.Default()

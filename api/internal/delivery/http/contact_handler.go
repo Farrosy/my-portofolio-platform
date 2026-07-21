@@ -26,7 +26,7 @@ func NewContactHandler(publisher *apiqueue.RedisPublisher) *ContactHandler {
 // @Accept json
 // @Produce json
 // @Param request body dto.ContactRequest true "Contact message"
-// @Success 200 {object} map[string]interface{}
+// @Success 200 {object} dto.SuccessResponseContact
 // @Failure 400 {object} dto.ErrorResponseValidation
 // @Router /public/contact [post]
 func (h *ContactHandler) SubmitContact(c *gin.Context) {

@@ -24,7 +24,7 @@ func NewAuthHandler(usecase *usecase.AuthUsecase) *AuthHandler {
 // @Accept json
 // @Produce json
 // @Param request body dto.LoginRequest true "Login credentials"
-// @Success 200 {object} map[string]interface{}
+// @Success 200 {object} dto.SuccessResponseLogin
 // @Failure 401 {object} dto.ErrorResponseUnauthorized
 // @Router /auth/login [post]
 func (h *AuthHandler) Login(c *gin.Context) {

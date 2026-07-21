@@ -16,6 +16,7 @@ type Config struct {
 	DBName     string
 	ServerPort string
 	JWTSecret  string
+	RedisHost  string
 }
 
 func Load() *Config {
@@ -31,6 +32,7 @@ func Load() *Config {
 		DBName:     getEnv("DB_NAME", "portfolio_db"),
 		ServerPort: getEnv("SERVER_PORT", "8080"),
 		JWTSecret:  getEnv("JWT_SECRET", ""),
+		RedisHost:  getEnv("REDIS_HOST", "localhost:6379"),
 	}
 }
 
